@@ -78,13 +78,13 @@ describe('WishList', () => {
     api.updateWishItem.mockResolvedValueOnce(wish('Dune', { fulfilled: true, fulfilledAt: '2026-11-15T10:00:00Z' }));
     renderAt('/wishlist');
 
-    await userEvent.click(await screen.findByRole('checkbox', { name: /Got it \(Dune\)/ }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: /Got it ?\(Dune\)/ }));
     expect(api.updateWishItem).toHaveBeenCalledWith('Dune', { fulfilled: true });
     expect(await screen.findByRole('region', { name: /Found \(1\)/ })).toBeInTheDocument();
     expect(section(/Still looking \(0\)/)).toHaveTextContent('You have found everything');
 
     api.updateWishItem.mockResolvedValueOnce(wish('Dune'));
-    await userEvent.click(screen.getByRole('checkbox', { name: /Got it \(Dune\)/ }));
+    await userEvent.click(screen.getByRole('checkbox', { name: /Got it ?\(Dune\)/ }));
     expect(api.updateWishItem).toHaveBeenLastCalledWith('Dune', { fulfilled: false });
     expect(await screen.findByRole('region', { name: /Still looking \(1\)/ })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: /Found/ })).not.toBeInTheDocument();
