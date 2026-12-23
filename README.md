@@ -50,7 +50,7 @@ SwapCycle makes matching, agreement, and handover visible to everyone involved.
 Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running) and Node.js 20.19+ or 22.12+ (CI uses 22).
 
 1. **Settings.** Copy `.env.example` to `.env`, then set `SESSION_SECRET` (at least 32 random characters) and
-   `POSTGRES_PASSWORD`. The backend refuses to start without a secret.
+   `POSTGRES_PASSWORD` (letters and numbers only). The backend refuses to start without a secret.
    ```bash
    cp .env.example .env
    ```

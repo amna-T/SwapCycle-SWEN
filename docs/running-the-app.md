@@ -63,8 +63,12 @@ note below).
    node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
    ```
    Paste the output after `SESSION_SECRET=`.
-2. **`POSTGRES_PASSWORD`**: replace `change-me` with any password of your own. You can run the same command again to
-   generate one.
+2. **`POSTGRES_PASSWORD`**: replace `change-me` with a password of your own, using **letters and numbers only**. It
+   becomes part of the database address, where characters such as `/`, `@`, `:`, `#` and `?` have a special meaning and
+   stop the API from connecting. Don't reuse the command above, because its output can contain `/`. Use this one:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
+   ```
 
 Leave everything else as it is.
 
@@ -169,6 +173,7 @@ connections; a home network or a phone hotspot works.
 | `failed to connect to the docker API` / `dockerDesktopLinuxEngine` | Docker Desktop is not running. Open it and wait until it says it is running. |
 | `docker compose ps` shows the backend `Exited` | Run `docker compose logs backend`. `SESSION_SECRET is required` or `must be at least 32 characters` means step 3 was missed: fix `.env`, then `docker compose up -d`. |
 | Backend log says `password authentication failed` | `POSTGRES_PASSWORD` changed after the first start. Reset the database (below). |
+| Backend log says `invalid integer value` for `port`, or cannot find the database host | `POSTGRES_PASSWORD` contains a character such as `/` or `@`. Use letters and numbers only (step 3), then reset the database (below). |
 | Logging in fails right after `git pull`, or the log mentions a missing column | A new migration arrived, and migrations only run on an empty database. Reset the database (below). |
 | `port is already allocated` / `address already in use` | Another program uses that port. The database uses **5433** on your computer; change `POSTGRES_HOST_PORT` in `.env` if needed. The API needs **8080** and the website **5173**: close whatever uses them. |
 | Pages say "Something went wrong" and the website terminal shows `http proxy error` | The API is not running. Check `docker compose ps` and the backend log. |
